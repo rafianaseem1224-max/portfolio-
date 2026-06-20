@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafia Naseem — Mass Communication Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #0D1714;
+    --ink-2: #14211C;
+    --card: #1B2B25;
+    --card-border: #2C4038;
+    --paper: #F4F1E8;
+    --paper-dim: #DCD7C6;
+    --brass: #B0306B;
+    --brass-bright: #D6479A;
+    --wine: #4A1530;
+    --teal: #0F4F4A;
+    --slate-text: #A8B8B0;
+    --slate-text-dim: #62756C;
+    --line: rgba(214,71,154,0.22);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  ::selection{background:var(--brass); color:var(--ink);}
+
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  /* ---------- botanical blur backdrop ---------- */
+  .botanical-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-color:var(--ink);
+    background-image:
+      radial-gradient(ellipse 480px 420px at 18% 78%, rgba(214,71,154,0.55) 0%, rgba(214,71,154,0.18) 28%, transparent 55%),
+      radial-gradient(ellipse 600px 700px at 8% 15%, rgba(15,79,74,0.65) 0%, transparent 60%),
+      radial-gradient(ellipse 700px 600px at 92% 8%, rgba(74,21,48,0.55) 0%, transparent 58%),
+      radial-gradient(ellipse 550px 650px at 100% 70%, rgba(15,79,74,0.5) 0%, transparent 55%),
+      radial-gradient(ellipse 400px 500px at 35% 35%, rgba(27,43,37,0.8) 0%, transparent 60%),
+      radial-gradient(ellipse 500px 400px at 70% 55%, rgba(20,33,28,0.7) 0%, transparent 55%),
+      linear-gradient(180deg, #0D1714 0%, #0F1B17 50%, #0D1714 100%);
+    filter:blur(60px) saturate(1.15);
+    transform:scale(1.15);
+  }
+  .botanical-bg::after{
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(circle 90px at 18% 78%, rgba(255,90,180,0.9) 0%, rgba(214,71,154,0.4) 35%, transparent 70%);
+    filter:blur(8px);
+  }
+  .botanical-veil{
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+    background:rgba(13,23,20,0.42);
+  }
+
+  /* ---------- texture ---------- */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:2;
+    opacity:0.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50; isolation:isolate;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 6vw;
+    background:rgba(13,23,20,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:padding .3s ease;
+  }
+  .nav-mark{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .nav-mark .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--brass-bright);
+    box-shadow:0 0 8px var(--brass-bright);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .nav-links{display:flex; gap:36px; list-style:none;}
+  .nav-links a{
+    color:var(--slate-text); text-decoration:none; font-size:0.78rem;
+    letter-spacing:0.12em; text-transform:uppercase; font-weight:500;
+    position:relative; padding-bottom:4px; transition:color .25s;
+  }
+  .nav-links a:hover{color:var(--paper);}
+  .nav-links a::after{
+    content:''; position:absolute; bottom:0; left:0; width:0; height:1px;
+    background:var(--brass-bright); transition:width .3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  @media(max-width:780px){.nav-links{display:none;}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:160px 6vw 80px;
+    position:relative; z-index:3;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:'';
+    position:absolute; top:0; right:6vw; bottom:0;
+    width:1px; background:var(--line);
+    display:none;
+  }
+  @media(min-width:1000px){.hero::before{display:block;}}
+
+  .slate-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--brass-bright);
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:28px;
+    opacity:0;
+    animation:fadeUp .8s ease forwards .1s;
+  }
+  .slate-label .bar{width:32px;height:1px;background:var(--brass-bright);}
+
+  .hero-title{
+    font-family:'Fraunces', serif;
+    font-weight:300;
+    font-size:clamp(2.8rem, 8vw, 6.4rem);
+    line-height:0.98;
+    letter-spacing:-0.02em;
+    color:var(--paper);
+    opacity:0;
+    animation:fadeUp .9s ease forwards .25s;
+  }
+  .hero-title em{
+    font-style:italic; font-weight:500; color:var(--brass-bright);
+  }
+
+  .hero-sub{
+    max-width:600px;
+    margin-top:28px;
+    font-size:1.05rem;
+    line-height:1.7;
+    color:var(--slate-text);
+    font-weight:300;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .4s;
+  }
+
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:0;
+    margin-top:56px;
+    border-top:1px solid var(--line);
+    opacity:0;
+    animation:fadeUp .9s ease forwards .55s;
+  }
+  .hero-meta-item{
+    flex:1; min-width:150px;
+    padding:18px 24px 0 0;
+    border-right:1px solid var(--line);
+  }
+  .hero-meta-item:last-child{border-right:none;}
+  .hero-meta-item .mono{
+    font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--slate-text-dim); display:block; margin-bottom:6px;
+  }
+  .hero-meta-item span.val{font-size:0.92rem; color:var(--paper); font-weight:500;}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* scroll cue */
+  .scroll-cue{
+    position:absolute; bottom:40px; left:6vw;
+    display:flex; align-items:center; gap:12px;
+    color:var(--slate-text-dim); font-size:0.68rem;
+    letter-spacing:0.15em; text-transform:uppercase;
+    opacity:0; animation:fadeUp .9s ease forwards .8s;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--brass-bright), transparent); animation:scrollLine 1.8s ease-in-out infinite;}
+  @keyframes scrollLine{0%{opacity:0.2;}50%{opacity:1;}100%{opacity:0.2;}}
+
+  /* ---------- section shell ---------- */
+  section{padding:120px 6vw; position:relative; z-index:3;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:64px; gap:24px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+    padding-bottom:28px;
+  }
+  .section-tag{
+    font-family:'JetBrains Mono', monospace; font-size:0.72rem;
+    letter-spacing:0.18em; text-transform:uppercase; color:var(--brass-bright);
+    margin-bottom:14px; display:block;
+  }
+  .section-title{
+    font-family:'Fraunces', serif; font-weight:400; font-size:clamp(2rem,4vw,3.2rem);
+    letter-spacing:-0.01em; color:var(--paper);
+  }
+  .section-num{
+    font-family:'JetBrains Mono', monospace; color:var(--slate-text-dim); font-size:0.85rem;
+  }
+
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:80px;
+  }
+  @media(max-width:850px){.about-grid{grid-template-columns:1fr; gap:48px;}}
+  .about-text p{
+    font-size:1.12rem; line-height:1.85; color:var(--slate-text);
+    font-weight:300; margin-bottom:22px;
+  }
+  .about-text strong{color:var(--paper); font-weight:500;}
+  .about-text em{color:var(--brass-bright); font-style:normal; font-weight:500;}
+
+  .lang-block{margin-top:40px;}
+  .lang-row{display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-top:1px solid var(--line);}
+  .lang-row:last-child{border-bottom:1px solid var(--line);}
+  .lang-name{font-size:0.95rem; color:var(--paper); font-weight:500;}
+  .lang-bar-track{width:140px; height:3px; background:var(--card-border); position:relative; border-radius:2px; overflow:hidden;}
+  .lang-bar-fill{position:absolute; left:0; top:0; bottom:0; background:var(--brass-bright); border-radius:2px; width:0; transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+  .lang-bar-track.in .lang-bar-fill{width:var(--w);}
+
+  .interests-tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
+  .interests-tags span{
+    font-size:0.78rem; padding:7px 14px; border:1px solid var(--line);
+    border-radius:30px; color:var(--slate-text); letter-spacing:0.03em;
+    transition:all .25s;
+  }
+  .interests-tags span:hover{border-color:var(--brass-bright); color:var(--brass-bright);}
+
+  .edu-card{
+    background:rgba(27,43,37,0.55); backdrop-filter:blur(6px); border:1px solid var(--card-border); border-radius:4px;
+    padding:28px; margin-bottom:16px; position:relative; overflow:hidden;
+  }
+  .edu-card::before{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--brass-bright);
+  }
+  .edu-card .yr{font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--brass-bright); letter-spacing:0.08em;}
+  .edu-card h4{font-family:'Fraunces', serif; font-weight:500; font-size:1.15rem; margin:8px 0 4px; color:var(--paper);}
+  .edu-card p{font-size:0.85rem; color:var(--slate-text-dim);}
+
+  /* ---------- experience (broadcast log style) ---------- */
+  .log{border-top:1px solid var(--line);}
+  .log-entry{
+    display:grid; grid-template-columns:140px 1fr; gap:40px;
+    padding:40px 0; border-bottom:1px solid var(--line);
+  }
+  @media(max-width:700px){.log-entry{grid-template-columns:1fr; gap:14px;}}
+  .log-time{font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--brass-bright); letter-spacing:0.05em; padding-top:4px;}
+  .log-role{font-family:'Fraunces', serif; font-size:1.5rem; font-weight:500; color:var(--paper); margin-bottom:4px;}
+  .log-org{font-size:0.9rem; color:var(--slate-text-dim); margin-bottom:18px; font-style:italic;}
+  .log-list{list-style:none;}
+  .log-list li{
+    font-size:0.96rem; color:var(--slate-text); line-height:1.6; padding:8px 0 8px 22px;
+    position:relative; font-weight:300;
+  }
+  .log-list li::before{
+    content:'—'; position:absolute; left:0; color:var(--brass);
+  }
+
+  /* ---------- reel / projects ---------- */
+  .reel-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:2px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media(max-width:900px){.reel-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.reel-grid{grid-template-columns:1fr;}}
+  .reel-card{
+    background:rgba(20,33,28,0.5); backdrop-filter:blur(6px); padding:36px 28px; min-height:220px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background .3s ease; cursor:default;
+    position:relative;
+  }
+  .reel-card:hover{background:rgba(27,43,37,0.75);}
+  .reel-card .rc-top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .reel-card .rc-tag{font-family:'JetBrains Mono', monospace; font-size:0.65rem; letter-spacing:0.1em; color:var(--slate-text-dim); text-transform:uppercase;}
+  .reel-card .rc-icon{
+    width:30px;height:30px; border:1px solid var(--line); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; color:var(--brass-bright); font-size:0.85rem;
+    flex-shrink:0;
+  }
+  .reel-card h4{
+    font-family:'Fraunces', serif; font-weight:500; font-size:1.28rem; color:var(--paper);
+    margin-top:24px; line-height:1.3;
+  }
+  .reel-card p{font-size:0.85rem; color:var(--slate-text-dim); margin-top:8px; line-height:1.5;}
+
+  /* ---------- community / leadership ---------- */
+  .lead-wrap{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center;
+  }
+  @media(max-width:850px){.lead-wrap{grid-template-columns:1fr; gap:40px;}}
+  .lead-quote{
+    font-family:'Fraunces', serif; font-size:clamp(1.5rem,2.6vw,2.1rem);
+    font-weight:400; font-style:italic; line-height:1.5; color:var(--paper);
+    border-left:2px solid var(--brass-bright); padding-left:28px;
+  }
+  .lead-quote .role{display:block; margin-top:18px; font-family:'JetBrains Mono', monospace; font-style:normal; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--brass-bright);}
+  .lead-points{list-style:none;}
+  .lead-points li{
+    display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--line);
+    font-size:0.96rem; color:var(--slate-text); font-weight:300; line-height:1.6;
+  }
+  .lead-points li:first-child{border-top:1px solid var(--line);}
+  .lead-points .lp-mark{font-family:'JetBrains Mono', monospace; color:var(--brass-bright); flex-shrink:0;}
+
+  /* ---------- skills ---------- */
+  .skills-wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media(max-width:900px){.skills-wrap{grid-template-columns:repeat(2,1fr);}}
+  .skill-col{background:rgba(13,23,20,0.7); backdrop-filter:blur(6px); padding:32px 26px;}
+  .skill-col h5{
+    font-family:'JetBrains Mono', monospace; font-size:0.68rem; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--slate-text-dim); margin-bottom:18px;
+    padding-bottom:14px; border-bottom:1px solid var(--line);
+  }
+  .skill-col ul{list-style:none;}
+  .skill-col li{
+    font-size:0.92rem; color:var(--paper); padding:7px 0; font-weight:400;
+    display:flex; align-items:center; gap:10px;
+  }
+  .skill-col li::before{content:''; width:5px; height:5px; background:var(--brass-bright); border-radius:50%; flex-shrink:0;}
+
+  /* ---------- credentials ---------- */
+  .cred-list{border-top:1px solid var(--line);}
+  .cred-item{
+    display:grid; grid-template-columns:24px 1fr auto; gap:18px; align-items:center;
+    padding:22px 0; border-bottom:1px solid var(--line);
+  }
+  .cred-item .ci-mark{font-family:'JetBrains Mono', monospace; color:var(--brass-bright); font-size:0.85rem;}
+  .cred-item .ci-title{font-size:0.98rem; color:var(--paper); font-weight:500;}
+  .cred-item .ci-org{font-size:0.82rem; color:var(--slate-text-dim); margin-top:2px;}
+  .cred-item .ci-type{
+    font-family:'JetBrains Mono', monospace; font-size:0.65rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--slate-text-dim); white-space:nowrap;
+    border:1px solid var(--line); padding:5px 10px; border-radius:20px;
+  }
+  @media(max-width:600px){
+    .cred-item{grid-template-columns:20px 1fr; }
+    .ci-type{grid-column:2; margin-top:8px; width:fit-content;}
+  }
+
+  /* ---------- contact / footer ---------- */
+  .contact-sec{
+    text-align:center; padding-top:140px; padding-bottom:140px;
+  }
+  .contact-sec .section-tag{justify-content:center; display:flex;}
+  .contact-title{
+    font-family:'Fraunces', serif; font-weight:300; font-size:clamp(2.2rem,6vw,4.4rem);
+    color:var(--paper); line-height:1.1; max-width:900px; margin:0 auto 40px;
+  }
+  .contact-title em{color:var(--brass-bright); font-style:italic; font-weight:500;}
+  .contact-links{display:flex; justify-content:center; gap:18px; flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'JetBrains Mono', monospace; font-size:0.85rem;
+    color:var(--paper); text-decoration:none; padding:14px 26px;
+    border:1px solid var(--line); border-radius:30px;
+    transition:all .25s;
+  }
+  .contact-links a:hover{border-color:var(--brass-bright); color:var(--brass-bright); background:rgba(184,147,95,0.06);}
+
+  footer{
+    text-align:center; padding:30px 6vw; border-top:1px solid var(--line);
+    font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--slate-text-dim);
+    letter-spacing:0.05em; position:relative; z-index:3;
+  }
+
+  @media(prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--brass-bright); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<div class="botanical-bg"></div>
+<div class="botanical-veil"></div>
+<div class="grain"></div>
+
+<nav>
+  <div class="nav-mark"><span class="dot"></span>RAFIA NASEEM</div>
+  <ul class="nav-links">
+    <li><a href="#about">Profile</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="slate-label mono"><span class="bar"></span>MASS COMMUNICATION · RAWALPINDI, PAKISTAN</div>
+  <h1 class="hero-title">Stories, <em>shaped</em><br>for the screen<br>and the page.</h1>
+  <p class="hero-sub">I'm Rafia Naseem — a Media &amp; Communication Studies graduate who writes, edits, and produces across print, broadcast, and digital. From newsroom translation desks to documentary sets, I build content that's built to be understood, in English and Urdu both.</p>
+
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="mono">Currently</span>
+      <span class="val">BS Media &amp; Comm. Graduate — IIUI</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="mono">Based In</span>
+      <span class="val">Rawalpindi, Pakistan</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="mono">Focus</span>
+      <span class="val">Editorial · Video · Documentary</span>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">01 — Profile</span>
+      <h2 class="section-title">The short brief</h2>
+    </div>
+    <span class="section-num mono">SCENE 01</span>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <strong>Mass Communication graduate</strong> with hands-on experience across <em>content writing</em>, <em>video editing</em>, <em>editorial work</em>, and <em>documentary production</em>. My work moves comfortably between English and Urdu — from health awareness articles to SEO copy to broadcast scripts.</p>
+      <p>What draws me to this field is the craft of translation in the broadest sense: turning a complex idea into something a reader or viewer can actually hold onto. I'm especially interested in how <strong>emerging media trends and storytelling techniques</strong> can be used to make journalism and public messaging land harder, faster, and more honestly.</p>
+      <p>Off the page, I lead campaigns, organize seminars, and keep showing up for community-facing media work — because the best storytelling instincts are usually built outside the classroom too.</p>
+
+      <div class="lang-block">
+        <div class="lang-row">
+          <span class="lang-name">English</span>
+          <div class="lang-bar-track" style="--w:92%"><div class="lang-bar-fill"></div></div>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">Urdu</span>
+          <div class="lang-bar-track" style="--w:98%"><div class="lang-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="interests-tags">
+        <span>Music</span><span>Traveling</span><span>Sports</span><span>Drawing</span><span>Painting</span><span>Photography</span>
+      </div>
+    </div>
+
+    <div class="about-edu reveal">
+      <div class="edu-card">
+        <span class="yr mono">2022 — 2026</span>
+        <h4>BS Media &amp; Communication Studies</h4>
+        <p>International Islamic University, Islamabad (IIUI)</p>
+      </div>
+      <div class="edu-card">
+        <span class="yr mono">2020 — 2022</span>
+        <h4>F.A — Intermediate</h4>
+        <p>FG Degree College for Women</p>
+      </div>
+      <div class="edu-card">
+        <span class="yr mono">2018 — 2020</span>
+        <h4>Matriculation</h4>
+        <p>Secondary School Certificate</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">02 — On Record</span>
+      <h2 class="section-title">Work experience</h2>
+    </div>
+    <span class="section-num mono">SCENE 02</span>
+  </div>
+
+  <div class="log reveal">
+    <div class="log-entry">
+      <div class="log-time">DEC 2024<br>— JAN 2025</div>
+      <div>
+        <div class="log-role">Editorial Intern</div>
+        <div class="log-org">Shifa International Hospital</div>
+        <ul class="log-list">
+          <li>Translated English–Urdu news articles for internal and public-facing editorial use</li>
+          <li>Wrote original Urdu health awareness articles for patient and community readership</li>
+          <li>Created short-form video content for the hospital's social media channels</li>
+          <li>Assisted in editorial planning and day-to-day media workflow management</li>
+        </ul>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-time">SUMMER<br>2024</div>
+      <div>
+        <div class="log-role">Freelance Content Writer</div>
+        <div class="log-org">Foreign Client (Remote)</div>
+        <ul class="log-list">
+          <li>Wrote SEO-friendly articles tailored to client audience and search intent</li>
+          <li>Consistently delivered polished content under tight, client-driven deadlines</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / PROJECTS -->
+<section id="work">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">03 — The Reel</span>
+      <h2 class="section-title">Projects &amp; production</h2>
+    </div>
+    <span class="section-num mono">SCENE 03</span>
+  </div>
+
+  <div class="reel-grid reveal">
+    <div class="reel-card">
+      <div class="rc-top"><span class="rc-tag mono">Documentary</span><span class="rc-icon">▶</span></div>
+      <div>
+        <h4>Vanishing Games</h4>
+        <p>Traditional play in Pakistan — a documentary on disappearing childhood games and what their loss says about modern life.</p>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="rc-top"><span class="rc-tag mono">Broadcast</span><span class="rc-icon">◉</span></div>
+      <div>
+        <h4>Radio Show Production</h4>
+        <p>End-to-end production of a radio segment, from concept and scripting to live delivery.</p>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="rc-top"><span class="rc-tag mono">Campaign</span><span class="rc-icon">✦</span></div>
+      <div>
+        <h4>Public Service Messages</h4>
+        <p>Scripted and produced PSAs designed for clarity and public impact.</p>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="rc-top"><span class="rc-tag mono">Script</span><span class="rc-icon">✎</span></div>
+      <div>
+        <h4>Ad-Making &amp; Scriptwriting</h4>
+        <p>Concept-to-script development for advertisement content across formats.</p>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="rc-top"><span class="rc-tag mono">Print</span><span class="rc-icon">▤</span></div>
+      <div>
+        <h4>Newspaper Designing</h4>
+        <p>Full-page layout and design work using industry publishing tools.</p>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="rc-top"><span class="rc-tag mono">Translation</span><span class="rc-icon">↔</span></div>
+      <div>
+        <h4>Urdu–English Translation</h4>
+        <p>Accurate, readable translation work across editorial and broadcast contexts.</p>
+      </div>
+    </div>
+    <div class="reel-card">
+      <div class="rc-top"><span class="rc-tag mono">TV &amp; Radio</span><span class="rc-icon">✎</span></div>
+      <div>
+        <h4>Script Writing for TV &amp; Radio</h4>
+        <p>Writing for spoken delivery — pacing, tone, and structure built for the ear.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP / COMMUNITY -->
+<section id="leadership">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">04 — Off Script</span>
+      <h2 class="section-title">Community &amp; leadership</h2>
+    </div>
+    <span class="section-num mono">SCENE 04</span>
+  </div>
+
+  <div class="lead-wrap reveal">
+    <div class="lead-quote">
+      "Leading a campaign isn't just about a logo and a tagline — it's about getting a room of people to move in the same direction."
+      <span class="role">Campaign Lead, Dur-e-Yateem Foundation</span>
+    </div>
+    <ul class="lead-points">
+      <li><span class="lp-mark mono">→</span>Led and managed an orphan support campaign as overall head of operations</li>
+      <li><span class="lp-mark mono">→</span>Coordinated team meetings and facilitated member discussions to drive consensus</li>
+      <li><span class="lp-mark mono">→</span>Managed time planning and distributed responsibilities across the team</li>
+      <li><span class="lp-mark mono">→</span>Oversaw creative direction, including campaign logo and tagline development</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">05 — Toolkit</span>
+      <h2 class="section-title">Technical skills</h2>
+    </div>
+    <span class="section-num mono">SCENE 05</span>
+  </div>
+
+  <div class="skills-wrap reveal">
+    <div class="skill-col">
+      <h5>Video Editing</h5>
+      <ul><li>CapCut</li><li>VN Editor</li></ul>
+    </div>
+    <div class="skill-col">
+      <h5>Design</h5>
+      <ul><li>Photoshop</li><li>Canva</li><li>Figma</li><li>Ibis Paint</li></ul>
+    </div>
+    <div class="skill-col">
+      <h5>Layout &amp; Publishing</h5>
+      <ul><li>QuarkXPress</li><li>InPage</li><li>CorelDRAW</li></ul>
+    </div>
+    <div class="skill-col">
+      <h5>Office &amp; Data</h5>
+      <ul><li>MS Office</li><li>SPSS (Basic)</li></ul>
+    </div>
+    <div class="skill-col">
+      <h5>Writing &amp; Storytelling</h5>
+      <ul><li>Story Writing</li><li>Narrative Storytelling</li><li>Script Writing — TV &amp; Radio</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="credentials">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">06 — Credentials</span>
+      <h2 class="section-title">Certifications &amp; achievements</h2>
+    </div>
+    <span class="section-num mono">SCENE 06</span>
+  </div>
+
+  <div class="cred-list reveal">
+    <div class="cred-item">
+      <span class="ci-mark mono">01</span>
+      <div><div class="ci-title">Certificate of President</div><div class="ci-org">F.G. Degree College for Women</div></div>
+      <span class="ci-type">Honor</span>
+    </div>
+    <div class="cred-item">
+      <span class="ci-mark mono">02</span>
+      <div><div class="ci-title">Prime Minister Green Youth Movement Program</div><div class="ci-org">Participant — International Islamic University</div></div>
+      <span class="ci-type">Program</span>
+    </div>
+    <div class="cred-item">
+      <span class="ci-mark mono">03</span>
+      <div><div class="ci-title">Bubble Trouble: Ethical Challenges in Media</div><div class="ci-org">Seminar Participation &amp; Contribution — IIUI</div></div>
+      <span class="ci-type">Seminar</span>
+    </div>
+    <div class="cred-item">
+      <span class="ci-mark mono">04</span>
+      <div><div class="ci-title">Broadcasting Seminar</div><div class="ci-org">Organizer — IIUI</div></div>
+      <span class="ci-type">Organizer</span>
+    </div>
+    <div class="cred-item">
+      <span class="ci-mark mono">05</span>
+      <div><div class="ci-title">Training Session</div><div class="ci-org">Participant — EasyLife Program Pakistan</div></div>
+      <span class="ci-type">Training</span>
+    </div>
+    <div class="cred-item">
+      <span class="ci-mark mono">06</span>
+      <div><div class="ci-title">Google AI Tools for Journalism</div><div class="ci-org">Digital Sahafat Program — IIUI</div></div>
+      <span class="ci-type">Training</span>
+    </div>
+    <div class="cred-item">
+      <span class="ci-mark mono">07</span>
+      <div><div class="ci-title">Campaign of Appreciation</div><div class="ci-org">Development Support &amp; Communication Project — IIUI</div></div>
+      <span class="ci-type">Recognition</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <span class="section-tag mono">07 — Get In Touch</span>
+  <h2 class="contact-title">Got a story, a script,<br>or a screen that needs <em>filling</em>?</h2>
+  <div class="contact-links">
+    <a href="mailto:rafianaseem1224@gmail.com">rafianaseem1224@gmail.com</a>
+    <a href="tel:03059193350">0305-9193350</a>
+    <a href="#about">Rawalpindi, Pakistan</a>
+  </div>
+</section>
+
+<footer>
+  RAFIA NASEEM — MASS COMMUNICATION PORTFOLIO · BUILT FOR THE STORY, NOT JUST THE RESUME
+</footer>
+
+<script>
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12});
+  reveals.forEach(el=>io.observe(el));
+
+  // language bars trigger
+  const bars = document.querySelectorAll('.lang-bar-track');
+  const bio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); bio.unobserve(e.target); }
+    });
+  }, {threshold:0.5});
+  bars.forEach(el=>bio.observe(el));
+
+  // nav shrink on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 40){ nav.style.padding = '14px 6vw'; }
+    else { nav.style.padding = '22px 6vw'; }
+  });
+</script>
+
+</body>
+</html>
